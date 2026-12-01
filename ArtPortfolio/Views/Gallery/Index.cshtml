@@ -1,0 +1,18 @@
+@model List<ArtPortfolio.Models.Artwork>
+@if (!Model.Any())
+{
+    <p>No artworks available.</p>
+}
+else {
+    <div class="row">
+@foreach (var artwork in Model)
+{
+    <div class="col-md-4 mb-4">
+        <a asp-action="Details" asp-route-id="@artwork.Id">
+        <img class = "img-fluid" src="@artwork.ImagePath" alt="@artwork.Title" />
+        <h5 class="mt-2">@artwork.Title</h5>
+        </a>
+    </div>
+}
+    </div>
+}
